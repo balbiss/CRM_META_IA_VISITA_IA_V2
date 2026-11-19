@@ -1,0 +1,1 @@
+ALTER TABLE "agentes_ia" ADD COLUMN "genero_agente" text DEFAULT 'feminino' NOT NULL;

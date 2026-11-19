@@ -21,6 +21,7 @@ const perguntaSchema = z.object({
 const configSchema = z.object({
   ativo: z.boolean(),
   nomeAgente: z.string().min(1).max(40),
+  generoAgente: z.enum(['feminino', 'masculino']).default('feminino'),
   tom: z.enum(['cordial', 'formal', 'descontraido']),
   apresentacao: z.string().max(1500),
   instrucoesExtras: z.string().max(1500),

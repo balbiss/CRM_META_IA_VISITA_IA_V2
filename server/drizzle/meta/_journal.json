@@ -316,6 +316,13 @@
       "when": 1791931820706,
       "tag": "0044_futuristic_mojo",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1795048195617,
+      "tag": "0045_bright_warlock",
+      "breakpoints": true
     }
   ]
 }

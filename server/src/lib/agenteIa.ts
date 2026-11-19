@@ -568,7 +568,11 @@ async function rodarTurno(io: SocketServer, leadId: string, evento: 'mensagem' |
       leadId,
       imobiliariaNome: conf.nomeImob,
       agente: {
-        nome: cfg.nomeAgente, tom: cfg.tom, apresentacao: cfg.apresentacao, instrucoesExtras: cfg.instrucoesExtras,
+        nome: cfg.nomeAgente, genero: cfg.generoAgente === 'masculino' ? 'masculino' : 'feminino', tom: cfg.tom, apresentacao: cfg.apresentacao,
+        // reforço do gênero também nas instruções: vale mesmo se o workflow n8n ainda estiver na versão antiga
+        instrucoesExtras: [cfg.generoAgente === 'masculino'
+          ? 'GÊNERO: você é HOMEM. Fale sempre no masculino: "Aqui é o ' + cfg.nomeAgente + '", "obrigado", "um assistente virtual". Nunca use "a ' + cfg.nomeAgente + '" nem palavras no feminino referindo-se a você.'
+          : '', cfg.instrucoesExtras].filter(Boolean).join('\n'),
         mensagemPassagem: cfg.mensagemPassagem, modelo: cfg.modelo,
         despedidaExplica: cfg.despedidaModo !== 'fixa',
         consultaImoveis: cfg.consultarImoveis, informarPreco: cfg.informarPreco,

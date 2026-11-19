@@ -7,7 +7,7 @@ type Pergunta = { chave?: string; rotulo: string; pergunta: string; obrigatoria:
 type EtiquetaIa = { tagId: string; quando: string };
 type CriterioIa = { chave?: string; descricao: string; acao: 'descartar' | 'seguir'; tagId?: string | null; tentativa?: string | null };
 type Config = {
-  ativo: boolean; nomeAgente: string; tom: 'cordial' | 'formal' | 'descontraido'; apresentacao: string; instrucoesExtras: string;
+  ativo: boolean; nomeAgente: string; generoAgente: 'feminino' | 'masculino'; tom: 'cordial' | 'formal' | 'descontraido'; apresentacao: string; instrucoesExtras: string;
   perguntas: Pergunta[]; etiquetas: EtiquetaIa[]; criterios: CriterioIa[]; mensagemPassagem: string; maxMensagens: number; atenderWhatsapp: boolean;
   primeiroContatoCanais: string[]; minutosSemResposta: number; minutosAbandono: number;
   esperaSegundos: number; simularDigitacao: boolean; mensagemDesqualificado: string; despedidaModo: 'ia' | 'fixa';
@@ -18,7 +18,7 @@ type Resposta = { liberada: boolean; usaChaveSaas: boolean; chaveFinal: string |
 type Turno = { id: string; leadId: string | null; leadNome: string; entrada: string | null; resposta: string | null; campos: Record<string, string>; decisao: string; erro: string | null; criadoEm: string };
 
 const PADRAO = (perguntas: Pergunta[]): Config => ({
-  ativo: false, nomeAgente: 'Ana', tom: 'cordial', apresentacao: '', instrucoesExtras: '', perguntas, etiquetas: [], criterios: [],
+  ativo: false, nomeAgente: 'Ana', generoAgente: 'feminino', tom: 'cordial', apresentacao: '', instrucoesExtras: '', perguntas, etiquetas: [], criterios: [],
   mensagemPassagem: 'Perfeito! Vou passar suas informações para um dos nossos corretores.',
   maxMensagens: 12, atenderWhatsapp: true, primeiroContatoCanais: [], minutosSemResposta: 20, minutosAbandono: 120,
   esperaSegundos: 8, simularDigitacao: true, modelo: 'gpt-4.1-mini', despedidaModo: 'ia',
@@ -140,7 +140,7 @@ export default function AgenteIa() {
       ...r.config, etiquetas: r.config.etiquetas ?? [], criterios: r.config.criterios ?? [],
       esperaSegundos: r.config.esperaSegundos ?? 8, simularDigitacao: r.config.simularDigitacao ?? true,
       mensagemDesqualificado: r.config.mensagemDesqualificado ?? PADRAO([]).mensagemDesqualificado,
-      despedidaModo: r.config.despedidaModo ?? 'ia',
+      despedidaModo: r.config.despedidaModo ?? 'ia', generoAgente: r.config.generoAgente ?? 'feminino',
       consultarImoveis: r.config.consultarImoveis ?? true, informarPreco: r.config.informarPreco ?? true,
       fotosPorImovel: r.config.fotosPorImovel ?? 3,
     } : PADRAO(r.perguntasPadrao));
@@ -320,7 +320,14 @@ export default function AgenteIa() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 14 }}>
               <div>
                 <label style={lbl}>Nome da atendente</label>
-                <input style={inp} value={cfg.nomeAgente} onChange={e => set('nomeAgente', e.target.value)} />
+                <input style={inp} value={cfg.nomeAgente} onChange={e => set('nomeAgente', e.target.value)} placeholder="Ex.: Ana, Gabriel" />
+              </div>
+              <div>
+                <label style={lbl}>Se apresenta como</label>
+                <select style={inp} value={cfg.generoAgente} onChange={e => set('generoAgente', e.target.value as Config['generoAgente'])}>
+                  <option value="feminino">Mulher ("Aqui é a …")</option>
+                  <option value="masculino">Homem ("Aqui é o …")</option>
+                </select>
               </div>
               <div>
                 <label style={lbl}>Tom de voz</label>

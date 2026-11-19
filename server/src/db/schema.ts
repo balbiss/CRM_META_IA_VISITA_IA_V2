@@ -415,6 +415,8 @@ export const agentesIa = pgTable('agentes_ia', {
   imobiliariaId: uuid('imobiliaria_id').primaryKey().references(() => imobiliarias.id, { onDelete: 'cascade' }),
   ativo: boolean('ativo').notNull().default(false),
   nomeAgente: text('nome_agente').notNull().default('Ana'),
+  // 'feminino' | 'masculino': como a IA se apresenta ("Aqui é a Ana" / "Aqui é o Gabriel").
+  generoAgente: text('genero_agente').notNull().default('feminino'),
   tom: text('tom').notNull().default('cordial'),
   apresentacao: text('apresentacao').notNull().default(''),
   instrucoesExtras: text('instrucoes_extras').notNull().default(''),
