@@ -78,6 +78,9 @@ export default function Conversas() {
 
   const q = (convQuery || '').trim().toLowerCase();
   const [convTag, setConvTag] = useState<string | null>(null);
+  // Etiquetas ficam recolhidas por padrão (lista grande empurrava as conversas pra baixo).
+  const [verTags, setVerTags] = useState(() => localStorage.getItem('conv-ver-tags') === '1');
+  const alternarTags = () => setVerTags(v => { localStorage.setItem('conv-ver-tags', v ? '0' : '1'); return !v; });
   // Várias caixas de entrada: rótulo do número por onde o lead fala + filtro por número.
   const numerosCentrais = useAppStore(s => s.numerosCentrais);
   const fetchNumerosCentrais = useAppStore(s => s.fetchNumerosCentrais);
@@ -129,7 +132,19 @@ export default function Conversas() {
               </select>
             )}
             {tags.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+              <button
+                type="button"
+                onClick={alternarTags}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, width: '100%', padding: '6px 10px', border: '1px solid ' + (convTag ? 'var(--terra)' : 'var(--line)'), borderRadius: 8, background: convTag ? 'var(--terraSoft)' : 'var(--bg)', color: convTag ? 'var(--terra)' : 'var(--muted)', fontSize: 12, fontWeight: 600, cursor: 'pointer', boxSizing: 'border-box' }}
+              >
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {convTag ? 'Etiqueta: ' + (tags.find(t => t.id === convTag)?.nome || '') : 'Etiquetas (' + tags.length + ')'}
+                </span>
+                <span style={{ flex: 'none' }}>{verTags ? '▴' : '▾'}</span>
+              </button>
+            )}
+            {tags.length > 0 && verTags && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, maxHeight: 150, overflowY: 'auto' }}>
                 {tags.map(t => {
                   const on = convTag === t.id;
                   return (
